@@ -74,14 +74,20 @@ gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|3200
   gQcomPkgTokenSpaceGuid.PcdPlatformType|"LA"
 
 [LibraryClasses]
-  #
-  # Memory Libraries
-  #
-  MemoryMapLib|houjiPkg/Library/MemoryMapLib/MemoryMapLib.inf
-  UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+#
+# Memory Libraries
+#
+MemoryMapLib|houjiPkg/Library/MemoryMapLib/MemoryMapLib.inf
+UniXNULib|UniXNUPkg/Library/UniXNULib/UniXNULib.inf
+#
+# Shennong bring-up: the stock OS4.0.2.0 DDRInfo protocol layout differs from
+# the Qcom SmBiosTableLib header in this tree. Skip optional DDR/clock SMBIOS
+# enrichment until that interface is version-matched.
+#
+SmBiosTableLib|SiliciumNullPkg/Library/SmBiosTableLibNull/SmBiosTableLibNull.inf
 
-  #
-  # QCOM Libraries
+#
+# QCOM Libraries
   #
   ConfigurationMapLib|houjiPkg/Library/ConfigurationMapLib/ConfigurationMapLib.inf
 

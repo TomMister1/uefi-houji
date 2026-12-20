@@ -121,6 +121,19 @@ ULogDxe -> IPCCDxe -> GlinkDxe (and Smp2pDxe) to run on later dispatcher
 passes. The UEFI source branch and payload are unchanged by this depex-only
 change. Awaiting build and device verification.
 
+## Avoid mismatched Qcom DDRInfo protocol in SMBIOS
+
+After the DEPEX changes, Smp2pDxe no longer runs first and execution reaches
+SmbiosTableDxe. Its Qcom SmBiosTableLib `GetDdrDetails` path dereferenced
+`mDdrInfoProtocol+8` as GetDDRDetails, but the value was not a function
+pointer, causing a PC alignment fault to an unallocated address. The public
+QcomPkg protocol header predates the shennong OS4.0.2.0 stock DDRInfoDxe
+interface layout. Since DDR/clock SMBIOS enrichment is optional for bring-up,
+houji.dsc now binds `SmBiosTableLib` to the existing
+`SiliciumNullPkg/Library/SmBiosTableLibNull`, so basic SMBIOS generation can
+continue without calling the incompatible Qcom protocol. Awaiting build and
+device verification.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
