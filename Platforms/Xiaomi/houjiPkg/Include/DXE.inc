@@ -67,6 +67,7 @@
   INF Binaries/houji/QcomPkg/Drivers/PlatformInfoDxeDriver/PlatformInfoDxeDriver.inf
   INF Binaries/houji/QcomPkg/Drivers/ProjectInfoDxe/ProjectInfoDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/HALIOMMU/HALIOMMU.inf
+  INF Binaries/houji/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/GlinkDxe/GlinkDxe.inf

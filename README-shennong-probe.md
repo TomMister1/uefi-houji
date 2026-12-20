@@ -96,6 +96,18 @@ GlinkDxe but GlinkDxe was omitted from the previous import. This branch
 imports GlinkDxe as the missing provider. Build input remains the official
 shennong OS4.0.2.0 UEFI; payload and its zero write switches are unchanged.
 
+## Restore ULogDxe with DAL dependency
+
+The protocol probe showed SMEM protocol `f4e5c7d0…` present, while both DAL
+protocol `ae37b942…` and SMP2P protocol `52858ad7…` were absent at the
+Smp2pDxe fault. Stock ULogDxe and NpaDxe have DEPEX `TRUE` even though their
+code calls LocateProtocol for DAL; the known houji fix is to add the DAL
+dependency to their DEPEX. This branch restores ULogDxe in DXE.inc (after
+HALIOMMU) and patches the importer to make ULogDxe and NpaDxe's DXE_DEPEX
+`PUSH ae37b942-457f-4c91-a196-d9669fd347a3 END`. This lets them wait for
+DALSys, then IPCCDxe and GlinkDxe can publish the SMP2P protocol before
+Smp2pDxe runs. Awaiting build and device verification.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
