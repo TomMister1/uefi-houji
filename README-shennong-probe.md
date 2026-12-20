@@ -145,6 +145,18 @@ firmware and is not needed to display the UniXNU menu from the RAM payload.
 This branch removes PILProxyDxe from DXE.inc; drivers that depend on it will
 remain waiting. Awaiting build and device verification.
 
+## Exclude SmbiosTableDxe for the first-entry probe
+
+With PILProxyDxe removed and SmBiosTableLib bound to the Null implementation,
+the next exception was inside SmbiosTableDxe itself (base 0xA4D2F000, size
+0xA000) with LR in DxeCore. The complete register state was not captured.
+Because the SMBIOS table builder is optional for displaying the UniXNU menu
+and SmbiosDxe still provides the generic SMBIOS protocol, this branch
+comments out SmbiosTableDxe from houji.fdf for the diagnostic firmware.
+SMBIOS hardware tables must be restored (with a matching Qcom libraries
+version) before treating the UEFI as a usable device port. Awaiting build and
+device verification.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.

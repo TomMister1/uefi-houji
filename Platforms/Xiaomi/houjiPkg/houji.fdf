@@ -90,7 +90,8 @@ READ_LOCK_STATUS   = TRUE
 
   # SmBios
   INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
-  INF SiliciumPkg/Drivers/SmBiosTableDxe/SmBiosTableDxe.inf
+# Shennong first-entry probe: SMBIOS table builder is not needed for the
+# UniXNU menu and currently faults in its platform update path.
 
   # ACPI
   #INF MdeModulePkg/Universal/Acpi/AcpiTableDxe/AcpiTableDxe.inf
