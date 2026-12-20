@@ -108,6 +108,19 @@ HALIOMMU) and patches the importer to make ULogDxe and NpaDxe's DXE_DEPEX
 DALSys, then IPCCDxe and GlinkDxe can publish the SMP2P protocol before
 Smp2pDxe runs. Awaiting build and device verification.
 
+## Add SMP2P DEPEX to Smp2pDxe
+
+After the DAL dependency change, the exception protocol probe still showed
+SMEM protocol present, DAL absent, SMP2P absent, and the same Smp2pDxe data
+abort at `ldr x9,[x9,#0x18]`. The dispatcher reaches the unconditionally
+scheduled Smp2pDxe in its first pass before late-bound DALSys can run.
+The build now also rewrites Smp2pDxe's `TRUE` DEPEX to
+`PUSH 52858ad7-8b16-4137-9c64-dfe04d942e80 END`, the SMP2P protocol it
+locates. This should let the first pass complete and allow DALSys ->
+ULogDxe -> IPCCDxe -> GlinkDxe (and Smp2pDxe) to run on later dispatcher
+passes. The UEFI source branch and payload are unchanged by this depex-only
+change. Awaiting build and device verification.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
