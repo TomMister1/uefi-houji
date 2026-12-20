@@ -97,6 +97,18 @@ This branch is intended to fix the boot-manager `Not Found` assertion seen
 when BOOTAA64/DarwinBoot were missing from the Hannya payload. It has not yet
 been compiled or booted.
 
+## ULogDxe exclusion diagnostic
+
+Branch `port/shennong-probe-noulog` removes only the stock ULogDxe driver from
+`Platforms/Xiaomi/houjiPkg/Include/DXE.inc`. On shennong the screen shows
+`Loading driver ... ULogDxe.efi` followed by
+`ASSERT_EFI_ERROR (Status = Not Found)` and
+`ASSERT DALModEnv.c +115: !EFI_ERROR (status)`, with the error GUID being
+ULogDxe's `E43128A8-8692-42B6-8AFA-676158578D18`. This is a diagnostic attempt
+to see whether the logging driver is non-essential and its failed probe was
+the blocker. It changes no payload or storage code and has not yet been built
+or booted.
+
 Next gates:
 
 1. Package this built firmware with a validated shennong DTB and the read-only

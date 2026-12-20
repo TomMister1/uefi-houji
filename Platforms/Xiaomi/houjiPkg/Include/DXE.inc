@@ -67,7 +67,6 @@
   INF Binaries/houji/QcomPkg/Drivers/PlatformInfoDxeDriver/PlatformInfoDxeDriver.inf
   INF Binaries/houji/QcomPkg/Drivers/ProjectInfoDxe/ProjectInfoDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/HALIOMMU/HALIOMMU.inf
-  INF Binaries/houji/QcomPkg/Drivers/ULogDxe/ULogDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/SSRDxe/SSRDxe.inf
@@ -131,4 +130,3 @@
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/RscDxe/RscDxe.inf
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/RmVmDxe/RmVmDxe.inf
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/QRKSDxe/QRKSDxe.inf
-
