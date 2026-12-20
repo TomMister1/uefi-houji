@@ -19,15 +19,25 @@ No payload code or write windows are changed by this UEFI branch.
 
 ## Limits
 
-This has not been built or booted. The source is still based on Xiaomi 14
-(houji) UEFI board support: framebuffer size, memory-map constants, touch,
-power, and other board assumptions are not validated for shennong. It must
-not be run on the phone as-is or described as a shennong UEFI port.
+Private macOS run 50559493489 built this branch successfully with the public
+Kizashi3 device build scripts, stock `uefi.img` (SHA-256 `944e260e...8611`),
+and the shennong-signed Adreno ZAP blob whose audited ELF headers and loadable
+segment match the build script. Output hashes from that run:
+
+- `SILICIUM_UEFI.fd`: 3,145,728 bytes, SHA-256
+  `9e41e11fc46a3103119b83e753f37f0d638c88f33f447132273ec64ee3398a89`.
+- `BootShim.bin`: 352 bytes, SHA-256
+  `140fdb818a92377dbe13b05ed4ba2809332a43b44e75035cd9030f14c964608a`.
+
+This has **not been booted**. The source is still based on Xiaomi 14 (houji)
+UEFI board support: framebuffer size, memory-map constants, touch, power and
+other board assumptions are not validated for shennong. It must not be run on
+the phone as-is or described as a shennong UEFI port.
 
 Next gates:
 
-1. Build this fork with the public Kizashi3 build pipeline in a disposable
-   runner and confirm the output digest and boot-image packaging.
+1. Package this built firmware with a validated shennong DTB and the read-only
+   probe payload into an Android v0 boot image and verify its header/hashes.
 2. Audit shennong-specific memory-map, framebuffer and power paths before any
    temporary boot.
 3. Keep the probe payload's four write switches at zero and use only a
