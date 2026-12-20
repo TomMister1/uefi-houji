@@ -69,6 +69,7 @@
   INF Binaries/houji/QcomPkg/Drivers/HALIOMMU/HALIOMMU.inf
   INF Binaries/houji/QcomPkg/Drivers/IPCCDxe/IPCCDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/Smp2pDxe/Smp2pDxe.inf
+  INF Binaries/houji/QcomPkg/Drivers/GlinkDxe/GlinkDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/SSRDxe/SSRDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/CmdDbDxe/CmdDbDxe.inf
   INF Binaries/houji/QcomPkg/Drivers/PwrUtilsDxe/PwrUtilsDxe.inf

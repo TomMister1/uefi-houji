@@ -83,6 +83,19 @@ that appeared instead of menu entries. If the failure is a reset/panic that
 never returns to this code path, the longer hold will not capture it.
 This branch has not yet been built or booted.
 
+## Add stock GlinkDxe diagnostic
+
+Branch `port/shennong-probe-glink` keeps the ULogDxe exclusion and adds the
+stock OS4.0.2.0 `GlinkDxe` module (`7942A7EB-B7D5-4E2E-B908-831E4DE55B58`) to
+`DXE.inc`. The previous crash was narrowed to Smp2pDxe: its
+`gBS->LocateProtocol` for GUID `52858ad7-8b16-4137-9c64-dfe04d942e80` failed,
+leaving the cached protocol pointer NULL; the next indirect access
+`ldr x9,[x9,#0x18]` at RVA 0x3BDC raised a synchronous data abort at FAR
+0x18 (ESR 0x96000006). The GUID is present in stock IPCCDxe, Smp2pDxe and
+GlinkDxe but GlinkDxe was omitted from the previous import. This branch
+imports GlinkDxe as the missing provider. Build input remains the official
+shennong OS4.0.2.0 UEFI; payload and its zero write switches are unchanged.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
