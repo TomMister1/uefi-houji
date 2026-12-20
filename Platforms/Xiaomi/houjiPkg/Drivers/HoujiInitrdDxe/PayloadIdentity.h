@@ -6,7 +6,7 @@
  * it must not be treated as hardware-validated on shennong.
  */
 #define HOUJI_PAYLOAD_BYTES 0x07000000U
-#define HOUJI_PAYLOAD_CRC32 0x879cc6caU
+#define HOUJI_PAYLOAD_CRC32 0xc3fc7988U
 
 #define GIULIA_WIFI_PCIE 1
 #define GIULIA_WIFI_XNU_LINK 1

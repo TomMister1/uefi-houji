@@ -34,6 +34,17 @@ UEFI board support: framebuffer size, memory-map constants, touch, power and
 other board assumptions are not validated for shennong. It must not be run on
 the phone as-is or described as a shennong UEFI port.
 
+## Timeout-wait diagnostic branch
+
+Branch `port/shennong-probe-wait` repeats the same payload identity except
+`HOUJI_PAYLOAD_CRC32=0xc3fc7988`. That CRC corresponds to a payload copy whose
+`EFI/UniXNU/unixnu.toml` changes only
+`timeout = 3` -> `timeout=-1 ` (same byte length, TOML still valid). The menu
+should wait for input instead of auto-booting the default entry after 3 s,
+allowing a controlled observation of the XNU selection. Payload SHA-256 is
+`e6d53a10b38883d60e0313cafd8fce93ec1662df60439b9797ad2656367a7484`.
+This variant has not yet been compiled or booted.
+
 Next gates:
 
 1. Package this built firmware with a validated shennong DTB and the read-only
