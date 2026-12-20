@@ -99,7 +99,8 @@ READ_LOCK_STATUS   = TRUE
   #INF RuleOverride = ACPITABLE houji/AcpiTables.inf
 
   # IORT DT
-  INF QcomPkg/Drivers/IortDtDxe/IortDtDxe.inf
+  # Shennong first-entry probe: skip IORT DT patcher; optional UFS IORT
+  # cache-coherency edit is not needed to display the UniXNU menu.
 
   # Device Tree
   #INF EmbeddedPkg/Drivers/DtPlatformDxe/DtPlatformDxe.inf

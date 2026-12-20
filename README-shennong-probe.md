@@ -134,6 +134,14 @@ houji.dsc now binds `SmBiosTableLib` to the existing
 continue without calling the incompatible Qcom protocol. Awaiting build and
 device verification.
 
+## Omit IortDtDxe for the first-entry probe
+
+After SmbiosTableDxe was omitted, the next entry fault was IortDtDxe (base
+0xA4D41000, size 0xB000) called from DxeCore. It patches the XBL UFS IORT
+node in the DT and is not needed to load a menu from the RAM FAT. It is
+excluded from houji.fdf for the diagnostic build. Restore a shennong-matched
+IORT solution before expecting UFS/DMA to work in a production port.
+
 ## Exclude PILProxyDxe from the first-entry probe
 
 The SMBIOS null-library workaround let the dependency chain finish: the
