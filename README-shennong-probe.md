@@ -142,6 +142,16 @@ node in the DT and is not needed to load a menu from the RAM FAT. It is
 excluded from houji.fdf for the diagnostic build. Restore a shennong-matched
 IORT solution before expecting UFS/DMA to work in a production port.
 
+## Strip remaining optional UEFI table/UI modules
+
+After IortDtDxe was excluded, the next fault was inside SmbiosDxe (the generic
+MdeModulePkg SMBIOS provider), again immediately after DxeCore called its
+entry point. To stop chasing this chain one driver per build, the probe FDF
+now omits SmbiosDxe and the optional tail modules BGRT, SetupBrowserDxe,
+BootManagerMenuApp and MsBootPolicy. BdsDxe, UniXNU, UniXNUDxe, DarwinBoot,
+and the display/input/RAM FAT framework stay included. This is diagnostic
+only; a production device port needs these services restored/version matched.
+
 ## Exclude PILProxyDxe from the first-entry probe
 
 The SMBIOS null-library workaround let the dependency chain finish: the

@@ -1,14 +1,16 @@
   #
   # Remaining UEFI Drivers
   #
-  INF MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
-  INF MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
+# Shennong first-entry probe: skip optional BGRT and setup browser.
+#INF MdeModulePkg/Universal/Acpi/BootGraphicsResourceTableDxe/BootGraphicsResourceTableDxe.inf
+#INF MdeModulePkg/Universal/SetupBrowserDxe/SetupBrowserDxe.inf
 
   #
   # UEFI Applications
   #
-  INF MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
-  INF PcBdsPkg/MsBootPolicy/MsBootPolicy.inf
+# Shennong first-entry probe: UniXNU has its own menu; omit generic boot UI/policy.
+#INF MdeModulePkg/Application/BootManagerMenuApp/BootManagerMenuApp.inf
+#INF PcBdsPkg/MsBootPolicy/MsBootPolicy.inf
 
   #
   # RAW Files

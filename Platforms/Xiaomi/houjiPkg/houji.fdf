@@ -89,7 +89,7 @@ READ_LOCK_STATUS   = TRUE
   # INF SiliciumPkg/Drivers/RamManagerDxe/RamManagerDxe.inf  # houji: RAM Partition Protocol 无提供者, 移除避免 ASSERT
 
   # SmBios
-  INF MdeModulePkg/Universal/SmbiosDxe/SmbiosDxe.inf
+  # Shennong first-entry probe: omit SMBIOS provider; not needed for UniXNU.
 # Shennong first-entry probe: SMBIOS table builder is not needed for the
 # UniXNU menu and currently faults in its platform update path.
 
