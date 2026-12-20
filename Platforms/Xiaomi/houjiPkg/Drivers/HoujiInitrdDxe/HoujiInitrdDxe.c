@@ -30,9 +30,9 @@ VOID HoujiWifiInstall (VOID);
 // OS RAM tail past the ABL's 1 GiB UEFI map (still real RAM in the device tree).
 #define HOUJI_OS_TAIL_BASE   0xBE6A0000ULL
 #define HOUJI_OS_TAIL_END    0xD8000000ULL
-// Pre-lit splash framebuffer the shim fills (1200x2670, 32 bpp).
+// Pre-lit splash framebuffer (shennong: 1440x3200, 32 bpp; base inherited from houji, verify on hardware).
 #define HOUJI_FB_BASE   0xFC400000ULL
-#define HOUJI_FB_PIXELS (1200ULL * 2670ULL)
+#define HOUJI_FB_PIXELS (1440ULL * 3200ULL)
 STATIC_ASSERT (HOUJI_PAYLOAD_BYTES <= HOUJI_SCAN_END - HOUJI_SCAN_START, "payload fits reservation");
 STATIC_ASSERT (HOUJI_PAYLOAD_BYTES % RAM_BLOCK_SIZE == 0, "sector aligned");
 // The phone bootloader refuses downloads above 768 MiB, so the payload FAT ships LZMA-packed:

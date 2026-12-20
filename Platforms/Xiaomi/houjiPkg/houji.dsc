@@ -55,17 +55,17 @@
   # SMBIOS
   #
   gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemManufacturer|"Xiaomi"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"houji"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Xiaomi 14"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"23127PN0CC"
-  gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"houji"
+gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailModel|"shennong"
+gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemModel|"Xiaomi 14 Pro"
+gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemRetailSku|"23116PN5BC"
+gSiliciumPkgTokenSpaceGuid.PcdSmbiosSystemBoardModel|"shennong"
 
   #
   # Simple Frame Buffer
   # 预点亮 splash 帧缓冲 (ABL 交接): 0xFC400000, 1200x2670
   #
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1200
-  gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|2670
+gSiliciumPkgTokenSpaceGuid.PcdFrameBufferWidth|1440
+gSiliciumPkgTokenSpaceGuid.PcdFrameBufferHeight|3200
   gSiliciumPkgTokenSpaceGuid.PcdFrameBufferColorDepth|32
 
   #

@@ -45,9 +45,9 @@ PaintPlatformPeiProbe (
 
   // Keep the marker away from the scrolling text at the upper-left corner.
   // The lower-right corner is not touched by the early serial renderer.
-  for (Row = 2600; Row < 2664; Row++) {
-    for (Column = 1136; Column < 1200; Column++) {
-      FrameBuffer[Row * 1200 + Column] = Color;
+  for (Row = 3130; Row < 3194; Row++) {
+    for (Column = 1376; Column < 1440; Column++) {
+      FrameBuffer[Row * 1440 + Column] = Color;
     }
   }
   __asm__ volatile ("dsb sy" ::: "memory");

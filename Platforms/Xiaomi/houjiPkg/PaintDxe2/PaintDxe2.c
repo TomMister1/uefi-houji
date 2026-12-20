@@ -9,8 +9,8 @@
 #include <Library/DebugLib.h>
 
 #define HOJI_FB_BASE   0xFC400000
-#define HOJI_FB_WIDTH  1200
-#define HOJI_FB_HEIGHT 2670
+#define HOJI_FB_WIDTH  1440
+#define HOJI_FB_HEIGHT 3200
 
 EFI_STATUS
 EFIAPI

@@ -45,6 +45,25 @@ allowing a controlled observation of the XNU selection. Payload SHA-256 is
 `e6d53a10b38883d60e0313cafd8fce93ec1662df60439b9797ad2656367a7484`.
 This variant has not yet been compiled or booted.
 
+## Shennong display geometry branch
+
+Branch `port/shennong-probe-display` starts from the timeout-wait identity
+binding and changes the inherited houji display assumptions to the resolution
+reported by the attached shennong Android system (1440x3200):
+
+- SimpleFb PCD `PcdFrameBufferWidth/Height`: 1440/3200.
+- `PaintDxe` and `PaintDxe2` full-screen fill bounds: 1440x3200.
+- PEI execution-marker rectangle moved to the corresponding lower-right
+  position; framebuffer index uses row stride 1440.
+- `HoujiInitrdDxe` framebuffer pixel-count constant (currently unused) updated.
+- SMBIOS model strings changed to Xiaomi 14 Pro / 23116PN5BC / shennong.
+
+This is an evidence-based first display adaptation, not a complete shennong
+board port. The framebuffer base address and allocation size, panel/DSI
+programming, button/input mapping, memory map, PMIC/GPU power and XNU handoff
+remain inherited from houji and require verification. This branch has not yet
+been compiled or booted.
+
 Next gates:
 
 1. Package this built firmware with a validated shennong DTB and the read-only
