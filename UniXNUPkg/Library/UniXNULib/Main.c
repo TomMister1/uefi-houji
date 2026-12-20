@@ -398,12 +398,14 @@ UniXNURun (
     //
     // Leave the loader's own failure text on screen for a moment before the
     // menu repaints over it; the phone has no serial log to fall back on.
+    // Shennong diagnostic: hold the failure text long enough to photograph
+    // or transcribe, and do not count down into another automatic attempt.
     //
-    gBS->Stall (6 * 1000 * 1000);
+    gBS->Stall (120 * 1000 * 1000);
     gBS->SetWatchdogTimer (0, 0, 0, NULL);
     // A returned payload must not leave a stale virtual input protocol able to
     // suppress the configured timeout.  Use fallback_timeout when configured;
     // zero keeps the diagnostic menu open for manual inspection.
-    Countdown = (Config.FallbackTimeout > 0);
+    Countdown = FALSE;
   }
 }

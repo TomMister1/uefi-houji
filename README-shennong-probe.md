@@ -71,6 +71,18 @@ The corresponding timeout-wait probe boot image was assembled as run
 `c4cdee9f5fc8f686c0452a54f27d7cd7a8d544620ab30a9c24b35e997c28e8d1`.
 It has not yet been booted.
 
+## Error-hold diagnostic branch
+
+Branch `port/shennong-probe-hold` starts from the display branch and changes
+only the post-failure diagnostic path in `UniXNULib/Main.c`: when a boot entry
+returns/fails, the existing failure-text hold is extended from 6 seconds to
+120 seconds, and the fallback countdown is disabled so the menu does not
+automatically retry. The successful-boot path and DarwinBoot are unchanged.
+The idea is to give the user time to read/photograph the English UEFI error
+that appeared instead of menu entries. If the failure is a reset/panic that
+never returns to this code path, the longer hold will not capture it.
+This branch has not yet been built or booted.
+
 Next gates:
 
 1. Package this built firmware with a validated shennong DTB and the read-only
