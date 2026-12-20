@@ -61,8 +61,15 @@ reported by the attached shennong Android system (1440x3200):
 This is an evidence-based first display adaptation, not a complete shennong
 board port. The framebuffer base address and allocation size, panel/DSI
 programming, button/input mapping, memory map, PMIC/GPU power and XNU handoff
-remain inherited from houji and require verification. This branch has not yet
-been compiled or booted.
+remain inherited from houji and require verification.
+
+The branch compiled on the private macOS runner as run 50561696654. Its
+`SILICIUM_UEFI.fd` is 3,145,728 bytes with SHA-256
+`7de196856cc1359a85650c2a679cdf6a113d48a563a4e9d2dbad1ceaa7114504`.
+The corresponding timeout-wait probe boot image was assembled as run
+50562101460, 119,476,224 bytes, SHA-256
+`c4cdee9f5fc8f686c0452a54f27d7cd7a8d544620ab30a9c24b35e997c28e8d1`.
+It has not yet been booted.
 
 Next gates:
 
