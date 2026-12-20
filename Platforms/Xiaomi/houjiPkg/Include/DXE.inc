@@ -98,8 +98,8 @@
   # FeatureEnablerDxe disabled: Keymaster partition not available
 
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/DisplayDxe/DisplayDxe.inf
-  INF Binaries/houji/QcomPkg/Drivers/PILProxyDxe/PILProxyDxe.inf
-  # PILDxe disabled: no PIL target partition is needed for UniXNU first entry
+# Shennong bring-up: PILProxyDxe faults on first entry before BDS. Peripheral
+# image loading is not needed to display the UniXNU menu from the RAM payload.
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/SPSSDxe/SPSSDxe.inf
   # disabled: causes houji interrupt storm before UniXNU menu
   # minimal UEFI isolation: INF Binaries/houji/QcomPkg/Drivers/SPI/SPI.inf

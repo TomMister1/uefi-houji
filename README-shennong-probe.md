@@ -134,6 +134,17 @@ houji.dsc now binds `SmBiosTableLib` to the existing
 continue without calling the incompatible Qcom protocol. Awaiting build and
 device verification.
 
+## Exclude PILProxyDxe from the first-entry probe
+
+The SMBIOS null-library workaround let the dependency chain finish: the
+protocol probe reported DAL, SMEM and SMP2P all present (status 0). The next
+stop was a fault whose PC belongs to stock PILProxyDxe
+(base 0xA4D15000, size 0x9000) and whose LR is inside DxeCore, meaning the
+proxy crashed in its entry call from DxeCore. PILProxy loads subsystem
+firmware and is not needed to display the UniXNU menu from the RAM payload.
+This branch removes PILProxyDxe from DXE.inc; drivers that depend on it will
+remain waiting. Awaiting build and device verification.
+
 ## Payload-with-EFI loader branch
 
 Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
