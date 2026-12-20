@@ -83,6 +83,20 @@ that appeared instead of menu entries. If the failure is a reset/panic that
 never returns to this code path, the longer hold will not capture it.
 This branch has not yet been built or booted.
 
+## Payload-with-EFI loader branch
+
+Branch `port/shennong-probe-efi` binds `HOUJI_PAYLOAD_CRC32=0x7a18d20d`.
+That CRC is for the read-only probe payload after adding the UEFI-built
+`EFI/BOOT/BOOTAA64.EFI` (114,688 bytes) and
+`EFI/UniXNU/Payloads/DarwinBoot.efi` (93,184 bytes), plus
+`[[driver]] path = "Payloads/DarwinBoot.efi"` and `fallback_timeout = 0`
+to `unixnu.toml`. The added files are the ones built from this UEFI tree;
+payload write switches remain zero. New payload SHA-256 is
+`7a9801b9b0259aa56a7b6fe6224e166060311209c24891677ae00a63bc5276db`.
+This branch is intended to fix the boot-manager `Not Found` assertion seen
+when BOOTAA64/DarwinBoot were missing from the Hannya payload. It has not yet
+been compiled or booted.
+
 Next gates:
 
 1. Package this built firmware with a validated shennong DTB and the read-only
